@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="title" content="Benchmarking and Learning Real-World Customer Service Dialogue">
+  <meta name="description" content="OlaBench benchmarks real-world intelligent customer service, and OlaMind learns deployable dialogue behavior from expert strategies and staged reinforcement learning.">
+  <meta name="keywords" content="intelligent customer service, dialogue systems, benchmark, reinforcement learning, hallucination detection, safety alignment">
+  <meta name="author" content="Tianhong Gao, Jundong Shen, Jiapeng Wang, Bei Shi, Ying Ju, Junfeng Yao, Huiyu Yu">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Benchmarking and Learning Real-World Customer Service Dialogue">
+  <meta property="og:description" content="A lightweight project page for OlaBench and OlaMind.">
+  <meta property="og:url" content="TODO: add canonical deployment URL">
+  <meta property="og:image" content="static/images/paper-figures/overview.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Benchmarking and Learning Real-World Customer Service Dialogue">
+  <meta name="twitter:description" content="OlaBench and OlaMind for real-world customer service dialogue.">
+  <meta name="twitter:image" content="static/images/paper-figures/overview.png">
+
+  <meta name="theme-color" content="#0f4c81">
+  <title>Benchmarking and Learning Real-World Customer Service Dialogue</title>
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+<body>
+  <main id="main-content">
+    <section class="hero publication-header">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <h1 class="title is-1 publication-title">Benchmarking and Learning Real-World Customer Service Dialogue</h1>
+
+              <div class="is-size-5 publication-authors">
+                <span class="author-block">Tianhong Gao<sup>*</sup>,</span>
+                <span class="author-block">Jundong Shen<sup>*</sup>,</span>
+                <span class="author-block">Jiapeng Wang,</span>
+                <span class="author-block">Bei Shi<sup>&dagger;</sup>,</span>
+                <span class="author-block">Ying Ju,</span>
+                <span class="author-block">Junfeng Yao,</span>
+                <span class="author-block">Huiyu Yu</span>
+              </div>
+
+              <div class="is-size-5 publication-authors">
+                <span class="author-block">ByteDance, Beijing, China</span>
+              </div>
+
+              <div class="hero-notes">
+                <p class="hero-note"><sup>*</sup>Equal contribution. <sup>&dagger;</sup>Corresponding author.</p>
+              </div>
+
+              <div class="column has-text-centered">
+                <div class="publication-links">
+                  <span class="link-block">
+                    <a href="https://arxiv.org/abs/2510.22143" target="_blank" rel="noopener noreferrer" class="external-link button is-normal is-rounded is-dark">
+                      <span class="button-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                          <path d="M7 3.75h7.5L19.25 8.5v11.75a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.75a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+                          <path d="M14.5 3.75V8.5h4.75" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+                          <path d="M9 12h6M9 15.5h6M9 19h4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/>
+                        </svg>
+                      </span>
+                      <span>Paper</span>
+                    </a>
+                  </span>
+                  <span class="link-block">
+                    <a href="evaluation.html" class="external-link button is-normal is-rounded is-dark">
+                      <span class="button-icon" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" focusable="false">
+                          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.4" d="M2.5 13.2h11"/>
+                          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M4.4 13.2V9.6"/>
+                          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M8 13.2V6.6"/>
+                          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M11.6 13.2V3.8"/>
+                        </svg>
+                      </span>
+                      <span>Evaluation</span>
+                    </a>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hero is-light" id="abstract">
+      <div class="container is-max-desktop">
+        <div class="section-intro">
+          <h2 class="title is-3">Abstract</h2>
+          <p>
+            Existing benchmarks and training pipelines for industrial intelligent customer service (ICS) remain misaligned with real-world dialogue requirements, overemphasizing verifiable task success while under-measuring subjective service quality and realistic failure modes, leaving a gap between offline gains and deployable dialogue behavior. We close this gap with a benchmark-to-optimization loop: we first introduce <strong><span class="sc">OlaBench</span></strong>, an ICS benchmark spanning retrieval-augmented generation, workflow-based systems, and agentic settings, which evaluates service capability, safety, and latency sensitivity; moreover, motivated by <span class="sc">OlaBench</span> results showing state-of-the-art LLMs still fall short, we propose <strong><span class="sc">OlaMind</span></strong>, which distills reusable reasoning patterns and service strategies from expert dialogues and applies <em>rubric</em>-aware staged exploration-exploitation reinforcement learning to improve model capability. <span class="sc">OlaMind</span> surpasses GPT-5.2 and Gemini 3 Pro on <span class="sc">OlaBench</span> <strong>(83.64 vs. 70.58/70.84)</strong> and, in online A/B tests, delivers an average <strong>+23.67% issue resolution</strong> and <strong>-6.6% human transfer rate</strong> versus the baseline, bridging offline gains to deployment. Together, <span class="sc">OlaBench</span> and <span class="sc">OlaMind</span> advance ICS systems toward more anthropomorphic, professional, and reliable deployment. 
+          </p>
+        </div>
+
+        <figure class="paper-figure">
+          <div class="figure-frame">
+            <img src="static/images/paper-figures/overview.png" alt="Overview of challenges in industrial intelligent customer service and the OlaBench/OlaMind framework" loading="eager">
+          </div>
+          <figcaption>
+            Representative challenges faced by industrial intelligent customer service (ICS) systems, and our corresponding contributions: <span class="sc">OLABENCH</span> targets the benchmark gap, while <span class="sc">OLAMIND</span> addresses the learning gap.
+          </figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container is-max-widescreen">
+        <div class="section-intro">
+          <h2 class="title is-3">Introduction</h2>
+          <p>
+            Industrial intelligent customer service requires dialogue systems that are effective, human-like, professionally competent, policy-compliant, and safe, all under strict latency and service constraints. Existing service-agent benchmarks predominantly emphasize task completion and tool correctness. Several critical dimensions remain underexplored, including hallucinations hidden behind fluent language, latency overhead from reasoning-intensive generation, and long-horizon adherence to service strategies and policies in multi-turn dialogues. As a result, strong offline performance remains a weak indicator of reliable real-world deployment.
+          </p>
+          <p>
+            To bridge this gap, the paper introduces <strong><span class="sc">OlaBench</span></strong>, a real-world benchmark for deployable dialogue behavior across service capability, safety, and latency-awareness in RAG, workflow, and agent settings. Motivated by <span class="sc">OlaBench</span> results showing that state-of-the-art LLMs still fall short, it further proposes <strong><span class="sc">OlaMind</span></strong>, which distills reusable reasoning patterns and service strategies from expert dialogues and refines them through rubric-aware exploration-exploitation reinforcement learning. The main contributions are as follows:
+          </p>
+        </div>
+
+        <div class="contribution-radar-layout">
+          <div class="contribution-stack">
+            <article class="info-card">
+              <h3>Contribution 1</h3>
+              <p>Construct <span class="sc">OlaBench</span>, a real-world benchmark for industrial customer service that evaluates deployable dialogue behavior across multi-dimensional service quality, critical risk, hallucination, and latency.</p>
+            </article>
+            <article class="info-card">
+              <h3>Contribution 2</h3>
+              <p>Propose <span class="sc">OlaMind</span>, a training paradigm that bootstraps models with expert reasoning patterns and service strategies, and then progressively elicits effective behaviors via exploration-exploitation reinforcement learning.</p>
+            </article>
+            <article class="info-card">
+              <h3>Contribution 3</h3>
+              <p>Demonstrate that <span class="sc">OlaMind</span> achieves state-of-the-art performance on <span class="sc">OlaBench</span> and delivers consistent, measurable improvements in real-world deployment with live users.</p>
+            </article>
+          </div>
+
+          <figure class="paper-figure contribution-radar-shot">
+            <div class="figure-frame">
+              <img src="static/images/paper-figures/radar.png" alt="Performance comparison of OlaMind against general LLMs on OlaBench" loading="lazy">
+            </div>
+            <figcaption>
+              Performance comparison of <span class="sc">OLAMIND</span> against general LLMs on <span class="sc">OLABENCH</span>.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="olabench-section">
+      <div class="container is-max-widescreen">
+        <div class="section-intro">
+          <h2 class="title is-3">OlaBench: A Multi-Dimensional ICS Benchmark</h2>
+          <p>
+            Grounded in real challenges encountered in industrial practice, <span class="sc">OlaBench</span> is derived from real-world industrial customer-service data to evaluate models across multi-dimensional service capability, safety, and latency-awareness. It consists of three subsets spanning three application scenarios and evaluates six sub-capabilities.
+          </p>
+        </div>
+
+        <figure class="paper-figure paper-table-shot olabench-overview-shot">
+          <div class="figure-frame table-figure-frame">
+            <img src="static/images/paper-tables/olabench-overview.png" alt="Overall statistics of the OlaBench dataset" loading="lazy">
+          </div>
+          <figcaption>
+            Overall statistics of the <span class="sc">OlaBench</span> dataset.
+          </figcaption>
+        </figure>
+
+        <div class="benchmark-stack">
+          <div class="section-intro">
+            <p>
+              We incorporate a dedicated hallucination-judge model, OlaMind-Hall-Judge, trained through a structured human-LLM interaction pipeline. The system first screens whether a response is hallucinatory, confirms non-hallucination cases with strong general LLMs, and routes suspected hallucinations to human verification. Verified annotations, refined rationales, and hard non-hallucination cases are then used to iteratively improve the detector.
+            </p>
+          </div>
+
+          <figure class="paper-figure benchmark-hall-judge">
+            <div class="figure-frame">
+              <img src="static/images/paper-figures/hallucination_judge.png" alt="Training pipeline for OlaMind-Hall-Judge" loading="lazy">
+            </div>
+            <figcaption>
+              Training pipeline for our hallucination detection model OlaMind-Hall-Judge.
+            </figcaption>
+          </figure>
+
+          <div class="section-intro">
+            <p class="section-mini-title">Human Verification</p>
+            <p>
+              Human experts score 200 randomly sampled instances with the same standards as the LLM judge, and 5,000 human-annotated instances are used for safety evaluation. The agreement is strong across subjective service dimensions, supporting the use of the benchmark as a reliable offline evaluation tool.
+            </p>
+          </div>
+          <figure class="paper-figure paper-table-shot benchmark-consistency-shot">
+            <div class="figure-frame table-figure-frame">
+              <img src="static/images/paper-tables/human-consistency.png" alt="Consistency between our LLM-as-a-judge and human experts" loading="lazy">
+            </div>
+            <figcaption>
+              Consistency between our LLM-as-a-judge and human experts.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="olamind-section">
+      <div class="container is-max-widescreen">
+        <div class="section-intro">
+          <h2 class="title is-3">OlaMind: Staged Rubric-Aware RL</h2>
+          <p>
+            Motivated by evaluations on <span class="sc">OlaBench</span>, which reveal that current state-of-the-art LLMs still fall short under industrial customer service constraints, we propose <span class="sc">OlaMind</span>, a training paradigm that progressively aligns models with industrial objectives. Instead of direct imitation, it distills reusable reasoning patterns and service strategies from expert dialogues and then adopts an exploration-exploitation refinement scheme.
+          </p>
+        </div>
+
+        <div class="olamind-stack">
+          <div class="stage-grid">
+            <article class="stage-card">
+            <span class="stage-eyebrow">Cold-Start</span>
+            <h3>Thought Restructuring</h3>
+            <p>
+              This stage addresses noisy human data and the instability of directly imitating human responses. Strong general LLMs extract CoT-style trajectories that expose expert reasoning patterns and service strategies, and the resulting data is used to train <em>Zero-Think</em> and <em>OlaMind-Cold-Start</em>.
+            </p>
+          </article>
+            <article class="stage-card">
+              <span class="stage-eyebrow">Stage-1 RL</span>
+              <h3>Extensive Exploration</h3>
+              <p>
+                Starting from <em>OlaMind-Cold-Start</em>, GRPO with pre-CoT training encourages diverse reasoning paths. Rewards combine Dialogue Quality, Policy Compliance, Tool Calling, and a rubric-aware reward with instance-specific weighted criteria.
+              </p>
+            </article>
+            <article class="stage-card">
+              <span class="stage-eyebrow">Stage-2 RL</span>
+              <h3>Deep Exploitation</h3>
+              <p>
+                A re-cold-start step builds higher-quality data, then hybrid-CoT GRPO adds format, length, rule-match, risk, and hallucination rewards. This stage improves safety while preserving reasoning capability for latency-sensitive deployment.
+              </p>
+            </article>
+          </div>
+
+          <div class="reasoning-grid">
+            <figure class="paper-figure reasoning-figure">
+              <div class="figure-frame">
+                <img src="static/images/paper-figures/olamind_raw.png" alt="Raw reasoning and service strategy records used by OlaMind" loading="lazy">
+              </div>
+              <figcaption>
+                Overview of the staged <span class="sc">OlaMind</span> pipeline, from thought restructuring to exploration-exploitation reinforcement learning.
+              </figcaption>
+            </figure>
+
+            <figure class="paper-figure reasoning-figure">
+              <div class="figure-frame">
+                <img src="static/images/paper-figures/reasoning_comparison.png" alt="Reasoning comparison between Zero-Think and general LLMs" loading="lazy">
+              </div>
+              <figcaption>
+                Comparison of the reasoning patterns and service strategies between <em>Zero-Think</em> and general LLMs.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="results-section">
+      <div class="container is-max-widescreen">
+        <div class="section-intro">
+          <h2 class="title is-3">Evaluation Results</h2>
+          <p>
+            On <span class="sc">OlaBench</span>, current state-of-the-art general LLMs still fall short, while <span class="sc">OlaMind</span> reaches 83.64 overall and surpasses GPT-5.2 at 70.58 and Gemini 3 Pro at 70.84.
+          </p>
+          <ul class="result-highlight-list">
+            <li><span class="result-bullet-label">Progressive Improvement.</span> Stage-1 RL prioritizes exploration and achieves peak pure service capability, while Stage-2 adds the full safety reward spectrum and lowers business risk to 8.7%.</li>
+            <li><span class="result-bullet-label">Efficiency.</span> The post-CoT setup improves latency-performance trade-offs and supports immediate responses with optional truncatable reasoning.</li>
+            <li><span class="result-bullet-label">Human Evaluation.</span> Compared with the cold-start model, Stage-2 improves GSB by 35.6% and raises anthropomorphism Turing-test pass rate from 47.5% to 60.5%.</li>
+          </ul>
+        </div>
+
+        <div class="results-stack">
+          <figure class="paper-figure paper-table-shot olabench-performance-shot">
+            <div class="figure-frame table-figure-frame">
+              <img src="static/images/paper-tables/olabench_performance.png" alt="Offline performance of representative general LLMs and OlaMind variants on OlaBench" loading="lazy">
+            </div>
+            <figcaption>
+              Offline performance of representative general LLMs and <span class="sc">OlaMind</span> variants on <span class="sc">OlaBench</span>.
+            </figcaption>
+          </figure>
+
+          <div class="section-intro">
+            <p>
+              The Pareto plot further highlights the latency-quality trade-offs of post-CoT <span class="sc">OlaMind</span> variants.
+            </p>
+          </div>
+
+          <figure class="paper-figure results-pareto-shot">
+            <div class="figure-frame">
+              <img src="static/images/paper-figures/pareto.png" alt="Pareto efficiency of OlaMind-Stage-2 models" loading="lazy">
+            </div>
+            <figcaption>
+              Pareto efficiency of <span class="sc">OlaMind</span>-Stage-2 models.
+            </figcaption>
+          </figure>
+
+          <div class="section-intro">
+            <p class="section-mini-title">Ablation Study</p>
+            <p>
+              Ablation results show that the final <span class="sc">OlaMind</span> performance depends jointly on rubric-aware reward terms, CoT strategy choices, and the staged reinforcement learning design.
+            </p>
+          </div>
+
+          <figure class="paper-figure paper-table-shot ablation-shot">
+            <div class="figure-frame table-figure-frame">
+              <img src="static/images/paper-tables/ablation.png" alt="Ablation results on reward components and staged reinforcement learning design" loading="lazy">
+            </div>
+            <figcaption>
+              Ablation study on reward terms, CoT strategy, and training pipeline.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container is-max-widescreen">
+        <div class="section-intro">
+          <h2 class="title is-3">Online Gains and Reliability Analysis</h2>
+        </div>
+
+        <div class="online-stack">
+          <div class="section-intro">
+            <p>
+              Large-scale online A/B tests confirm that the offline gains transfer to deployment. Across community support and livestream interaction, <span class="sc">OlaMind</span>-Stage-2 achieves larger issue-resolution gains and lower human-transfer rates than <span class="sc">OlaMind</span>-Cold-Start.
+            </p>
+          </div>
+          <figure class="paper-figure paper-table-shot online-ab-shot">
+            <div class="figure-frame table-figure-frame">
+              <img src="static/images/paper-tables/online-ab.png" alt="Online A/B experimental results" loading="lazy">
+            </div>
+            <figcaption>
+              Online A/B experimental results.
+            </figcaption>
+          </figure>
+
+          <div class="section-intro">
+            <p>
+              Further analysis shows that Stage-2 corrects the over-exploration behavior of Stage-1, especially by reducing overcommitting risk and factual hallucination. The qualitative case study further illustrates more restrained, policy-consistent responses in ambiguous customer-service scenarios.
+            </p>
+          </div>
+
+          <figure class="paper-figure online-risk-shot">
+            <div class="figure-frame">
+              <img src="static/images/paper-figures/risk_hall_case.png" alt="Risk and hallucination type distributions with qualitative response comparison" loading="lazy">
+            </div>
+            <figcaption>
+              Risk and hallucination type distributions with qualitative response comparison.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bibtex-section">
+      <div class="container is-max-desktop">
+        <div class="section-intro">
+          <h2 class="title is-4">BibTeX</h2>
+        </div>
+
+        <pre><code>@article{gao2025benchmarking,
+  title={Benchmarking and Learning Real-World Customer Service Dialogue},
+  author={Gao, Tianhong and Shen, Jundong and Wang, Jiapeng and Shi, Bei and Ju, Ying and Yao, Junfeng and Yu, Huiyu},
+  journal={arXiv preprint arXiv:2510.22143},
+  year={2025}
+}</code></pre>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="columns is-centered">
+          <div class="column is-8">
+            <div class="content">
+    
+              <p>
+                This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+                You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+                Commons Attribution-ShareAlike 4.0 International License</a>.
+              </p>
+    
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    
+  </body>
+</html>

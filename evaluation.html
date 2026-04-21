@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="title" content="OlaBench Official Evaluation">
+  <meta name="description" content="Run a private official OlaBench evaluation through a controlled academic-style gateway.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f4c81">
+
+  <title>OlaBench Official Evaluation</title>
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script defer src="static/js/private-eval.js"></script>
+</head>
+<body class="private-eval-page">
+  <main id="main-content">
+    <section class="hero publication-header private-eval-hero">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="section-intro private-eval-hero-intro">
+            <span class="section-label">Official Evaluation</span>
+            <h1 class="title is-1 publication-title">OlaBench Evaluation</h1>
+            <div class="private-eval-hero-actions">
+              <a href="index.html" class="button is-light private-eval-secondary private-eval-hero-button">Back to Paper</a>
+            </div>
+          </div>
+
+          <div class="private-eval-hero-rail">
+            <article class="hero-summary-card">
+              <span class="summary-label">Benchmarks</span>
+              <div class="summary-stack-list">
+                <span><strong><span class="sc">OlaBench-Core</span></strong></span>
+                <span><strong><span class="sc">OlaBench-Risk</span></strong></span>
+                <span><strong><span class="sc">OlaBench-Hall</span></strong></span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hero is-light" id="progress-section">
+      <div class="container is-max-widescreen">
+        <div class="section-intro">
+          <h2 class="title is-3">Runs</h2>
+        </div>
+
+        <div class="progress-shell">
+          <article class="paper-surface job-directory-card">
+            <div id="job-list-view">
+              <div class="panel-header compact">
+                <div>
+                  <h3 class="title is-4">All Runs</h3>
+                </div>
+              </div>
+
+              <div class="eval-access-callout">
+                Access to evaluations is available upon request. Please <a href="mailto:gaotianhong@bytedance.com"><u>email us</u></a> to apply.
+              </div>
+
+              <div class="job-directory-toolbar">
+                <div class="job-directory-controls">
+                  <label class="eval-field job-token-field">
+                    <span class="field-label">OLABENCH_EVAL_ACCESS_TOKEN</span>
+                    <input id="access-token" name="access_token" type="password" autocomplete="current-password" placeholder="Private gateway token" required>
+                  </label>
+                  <label class="eval-field job-search-field">
+                    <span class="field-label">Search Job ID</span>
+                    <input id="job-search-input" type="text" inputmode="search" autocomplete="off" placeholder="Search runs">
+                  </label>
+                </div>
+              </div>
+
+              <p id="job-list-hint" class="panel-copy">
+                Enter the access token above to load runs.
+              </p>
+
+              <div id="job-list-empty" class="summary-empty-state">
+                No runs available yet.
+              </div>
+
+              <div id="job-list" class="job-list" hidden></div>
+              <div id="job-pagination" class="job-pagination" hidden>
+                <button id="job-page-prev" type="button" class="button is-light private-eval-secondary">Previous</button>
+                <span id="job-page-label" class="job-page-label">Page 1 / 1</span>
+                <button id="job-page-next" type="button" class="button is-light private-eval-secondary">Next</button>
+              </div>
+
+              <p id="submit-feedback" class="submit-feedback" aria-live="polite"></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="summary-section-anchor" hidden>
+      <div class="container is-max-widescreen">
+        <div class="section-intro">
+          <h2 class="title is-3">Results</h2>
+        </div>
+
+        <div class="summary-layout">
+          <article class="paper-surface summary-results-card">
+            <div class="panel-header compact">
+              <div>
+                <h3 class="title is-4">Evaluation Results</h3>
+              </div>
+              <button id="download-summary-button" type="button" class="button is-dark">Download Results JSON</button>
+            </div>
+
+            <div id="summary-empty" class="summary-empty-state">
+              Evaluation results appear here after completion.
+            </div>
+
+            <div id="summary-section" hidden>
+              <div id="summary-grid" class="paper-summary-grid"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
